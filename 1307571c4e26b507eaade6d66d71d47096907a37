@@ -1,0 +1,35 @@
+apps/desktop/src/lib/trpc/routers/workspaces/utils/github/types.ts
+  c53bbca9549102a6 67-103
+apps/desktop/src/lib/trpc/routers/workspaces/procedures/git-status.ts
+  c53bbca9549102a6 20,189-206
+apps/desktop/src/renderer/stores/sidebar-state.ts
+  c53bbca9549102a6 12
+apps/desktop/src/lib/trpc/routers/workspaces/utils/github/github.ts
+  c53bbca9549102a6 9-10,630-675
+apps/desktop/src/renderer/screens/main/components/WorkspaceView/RightSidebar/index.tsx
+  c53bbca9549102a6 10,25,179-187,248-258,261-262
+apps/desktop/src/renderer/screens/main/components/WorkspaceView/RightSidebar/CommentsView/index.ts
+  c53bbca9549102a6 1
+apps/desktop/src/renderer/screens/main/components/WorkspaceView/RightSidebar/CommentsView/CommentsView.tsx
+  c53bbca9549102a6 1-162
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.22",
+  "base_commit_sha": "1307571c4e26b507eaade6d66d71d47096907a37",
+  "prompts": {
+    "c53bbca9549102a6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a6ab8bc0-3024-44a7-95ac-8b94cc2b75d8",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "robbiekibler <robbie@robbiekibler.com>",
+      "messages": [],
+      "total_additions": 292,
+      "total_deletions": 2,
+      "accepted_lines": 292,
+      "overriden_lines": 0
+    }
+  }
+}
