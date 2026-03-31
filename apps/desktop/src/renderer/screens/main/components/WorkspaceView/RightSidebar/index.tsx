@@ -7,6 +7,7 @@ import {
 	LuExpand,
 	LuFile,
 	LuGitCompareArrows,
+	LuMessageSquare,
 	LuShrink,
 	LuX,
 } from "react-icons/lu";
@@ -21,6 +22,7 @@ import { useTabsStore } from "renderer/stores/tabs/store";
 import type { ChangeCategory, ChangedFile } from "shared/changes-types";
 import { useScrollContext } from "../ChangesContent";
 import { ChangesView } from "./ChangesView";
+import { CommentsView } from "./CommentsView";
 import { FilesView } from "./FilesView";
 
 function TabButton({
@@ -174,6 +176,15 @@ export function RightSidebar() {
 						label="Files"
 						compact={compactTabs}
 					/>
+					{showChangesTab && (
+						<TabButton
+							isActive={rightSidebarTab === RightSidebarTab.Comments}
+							onClick={() => setRightSidebarTab(RightSidebarTab.Comments)}
+							icon={<LuMessageSquare className="size-3.5" />}
+							label="Comments"
+							compact={compactTabs}
+						/>
+					)}
 				</div>
 				<div className="flex-1" />
 				<div className="flex items-center h-10 pr-2 gap-0.5">
@@ -234,9 +245,21 @@ export function RightSidebar() {
 					/>
 				</div>
 			)}
+			{showChangesTab && (
+				<div
+					className={
+						rightSidebarTab === RightSidebarTab.Comments
+							? "flex-1 min-h-0 flex flex-col overflow-hidden"
+							: "hidden"
+					}
+				>
+					<CommentsView isActive={rightSidebarTab === RightSidebarTab.Comments} />
+				</div>
+			)}
 			<div
 				className={
-					rightSidebarTab === RightSidebarTab.Changes && showChangesTab
+					(rightSidebarTab === RightSidebarTab.Changes && showChangesTab) ||
+					(rightSidebarTab === RightSidebarTab.Comments && showChangesTab)
 						? "hidden"
 						: "flex-1 min-h-0 flex flex-col overflow-hidden"
 				}

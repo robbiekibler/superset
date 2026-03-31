@@ -64,6 +64,43 @@ export interface RepoContext {
 
 export type GHPRResponse = z.infer<typeof GHPRResponseSchema>;
 
+export const GHCommentAuthorSchema = z.object({
+	login: z.string(),
+});
+
+export const GHIssueCommentSchema = z.object({
+	author: GHCommentAuthorSchema,
+	body: z.string(),
+	createdAt: z.string(),
+	url: z.string().optional(),
+	id: z.string().optional(),
+});
+
+export const GHReviewSchema = z.object({
+	author: GHCommentAuthorSchema,
+	body: z.string(),
+	state: z.enum([
+		"APPROVED",
+		"CHANGES_REQUESTED",
+		"COMMENTED",
+		"DISMISSED",
+		"PENDING",
+	]),
+	createdAt: z.string().optional(),
+	submittedAt: z.string().optional(),
+	url: z.string().optional(),
+	id: z.string().optional(),
+});
+
+export const GHPRCommentsResponseSchema = z.object({
+	comments: z.array(GHIssueCommentSchema).optional().default([]),
+	reviews: z.array(GHReviewSchema).optional().default([]),
+});
+
+export type GHIssueComment = z.infer<typeof GHIssueCommentSchema>;
+export type GHReview = z.infer<typeof GHReviewSchema>;
+export type GHPRCommentsResponse = z.infer<typeof GHPRCommentsResponseSchema>;
+
 export const GHDeploymentSchema = z.object({
 	id: z.number(),
 	ref: z.string(),

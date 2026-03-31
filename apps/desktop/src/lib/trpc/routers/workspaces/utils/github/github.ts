@@ -6,6 +6,8 @@ import { execWithShellEnv } from "../shell-env";
 import {
 	GHDeploymentSchema,
 	GHDeploymentStatusSchema,
+	type GHPRCommentsResponse,
+	GHPRCommentsResponseSchema,
 	type GHPRResponse,
 	GHPRResponseSchema,
 	GHRepoResponseSchema,
@@ -624,4 +626,50 @@ function computeChecksStatus(
 	if (hasFailure) return "failure";
 	if (hasPending) return "pending";
 	return "success";
+}
+
+const PR_COMMENTS_JSON_FIELDS = "comments,reviews";
+
+/**
+ * Fetches PR comments and reviews for a worktree using the `gh` CLI.
+ * Returns null if `gh` is not installed, not authenticated, no PR found, or on error.
+ */
+export async function fetchPRComments(
+	worktreePath: string,
+): Promise<GHPRCommentsResponse | null> {
+	try {
+		const { stdout } = await execWithShellEnv(
+			"gh",
+			["pr", "view", "--json", PR_COMMENTS_JSON_FIELDS],
+			{ cwd: worktreePath },
+		);
+
+		const trimmed = stdout.trim();
+		if (!trimmed || trimmed === "null") {
+			return null;
+		}
+
+		let raw: unknown;
+		try {
+			raw = JSON.parse(trimmed);
+		} catch {
+			return null;
+		}
+
+		const result = GHPRCommentsResponseSchema.safeParse(raw);
+		if (!result.success) {
+			console.error("[GitHub] PR comments schema validation failed:", result.error);
+			return null;
+		}
+
+		return result.data;
+	} catch (error) {
+		if (
+			error instanceof Error &&
+			error.message.toLowerCase().includes("no pull requests found")
+		) {
+			return null;
+		}
+		return null;
+	}
 }

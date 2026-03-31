@@ -17,7 +17,7 @@ import {
 	listExternalWorktrees,
 	refreshDefaultBranch,
 } from "../utils/git";
-import { fetchGitHubPRStatus } from "../utils/github";
+import { fetchGitHubPRStatus, fetchPRComments } from "../utils/github";
 
 export const createGitStatusProcedures = () => {
 	return router({
@@ -184,6 +184,24 @@ export const createGitStatusProcedures = () => {
 						workspace: workspace ?? null,
 					};
 				});
+			}),
+
+		getPRComments: publicProcedure
+			.input(z.object({ workspaceId: z.string() }))
+			.query(async ({ input }) => {
+				const workspace = getWorkspace(input.workspaceId);
+				if (!workspace) {
+					return null;
+				}
+
+				const worktree = workspace.worktreeId
+					? getWorktree(workspace.worktreeId)
+					: null;
+				if (!worktree) {
+					return null;
+				}
+
+				return fetchPRComments(worktree.path);
 			}),
 
 		getExternalWorktrees: publicProcedure

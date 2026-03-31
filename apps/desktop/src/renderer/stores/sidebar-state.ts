@@ -9,6 +9,7 @@ export enum SidebarMode {
 export enum RightSidebarTab {
 	Changes = "changes",
 	Files = "files",
+	Comments = "comments",
 }
 
 export const DEFAULT_SIDEBAR_WIDTH = 250;
